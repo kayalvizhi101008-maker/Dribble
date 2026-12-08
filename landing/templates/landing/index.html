@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble Clone</title>
+    <link rel="stylesheet" href="{% static 'landing/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <header class="navbar">
+        <div class="logo">dribbble</div>
+        <nav>
+            <a href="#">Inspiration</a>
+            <a href="#">Find Work</a>
+            <a href="#">Learn Design</a>
+            <a href="#">Go Pro</a>
+        </nav>
+        <div class="auth">
+            <a href="#" class="signin">Sign In</a>
+            <a href="#" class="signup">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Hero: headline + search bar -->
+    <section class="hero">
+        <h1>Discover the world's top designers &amp; creatives</h1>
+        <p>Explore work from the most talented and accomplished designers.</p>
+        <form class="search" onsubmit="return false;">
+            <input type="text" placeholder="Search for design...">
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <!-- Shots grid -->
+    <section class="shots">
+        {% for shot in shots %}
+        <div class="shot-card">
+            <img src="{{ shot.img }}" alt="Shot by {{ shot.designer }}">
+            <div class="shot-info">
+                <span class="designer">{{ shot.designer }}</span>
+                <span class="likes">❤ {{ shot.likes }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta">
+        <h2>Find your next design inspiration</h2>
+        <p>Join millions of designers sharing their best work.</p>
+        <a href="#" class="cta-btn">Join Dribbble</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Name: YOUR NAME &nbsp;|&nbsp; Register No: YOUR REGISTER NUMBER</p>
+    </footer>
+
+</body>
+</html>
